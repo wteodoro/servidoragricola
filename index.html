@@ -15,7 +15,11 @@
       --accent-blue: #3b82f6;
       --accent-cyan: #06b6d4;
       --accent-amber: #f59e0b;
+      --accent-orange: #f97316;
       --accent-emerald: #10b981;
+      --max-bg: rgba(245, 158, 11, 0.11);
+      --max-border: rgba(245, 158, 11, 0.35);
+      --max-text: #fde68a;
     }
 
     * {
@@ -111,14 +115,14 @@
 
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0 6px;
       font-size: 0.9rem;
     }
 
     th, td {
       text-align: left;
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border-color);
       vertical-align: top;
     }
 
@@ -129,26 +133,46 @@
       font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
     }
 
-    tr:last-child td {
-      border-bottom: none;
+    th.th-max {
+      background-color: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+      border-top: 1px solid rgba(249, 115, 22, 0.45);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.45);
     }
 
     td:first-child {
       font-weight: 600;
       color: var(--text-secondary);
       width: 22%;
+      background-color: var(--bg-card-alt);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+      border-radius: 8px 0 0 8px;
     }
 
     td:nth-child(2) {
       color: var(--text-primary);
       width: 39%;
+      background-color: var(--bg-card-alt);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
     }
 
-    td:nth-child(3) {
-      color: #cbd5e1;
+    td.td-max {
       width: 39%;
+      background-color: var(--max-bg);
+      color: var(--max-text);
+      font-weight: 500;
+      border-top: 1px solid var(--max-border);
+      border-bottom: 1px solid var(--max-border);
+      border-right: 1px solid rgba(249, 115, 22, 0.5);
+      border-left: 3px solid var(--accent-orange);
+      border-radius: 0 8px 8px 0;
     }
 
     /* Notas e Análise Crítica */
@@ -228,24 +252,24 @@
             <tr>
               <th>Atributo</th>
               <th>Configuração Atual</th>
-              <th>Limite Máximo da Plataforma</th>
+              <th class="th-max">Limite Máximo da Plataforma</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Modelo do Chip</td>
               <td>Intel Xeon w3-2435 (8 Cores / 16 Threads)</td>
-              <td>Intel Xeon w7-2495X / w7-2595X (Até 24 Núcleos / 48 Threads)</td>
+              <td class="td-max">Intel Xeon w7-2495X / w7-2595X (Até 24 Núcleos / 48 Threads)</td>
             </tr>
             <tr>
               <td>Frequência / Cache</td>
               <td>Base 3.10 GHz (Turbo até 4.5 GHz) / Cache L3 de 22.5 MB</td>
-              <td>Frequências de clock superiores e até 45 MB de Cache L3</td>
+              <td class="td-max">Frequências de clock superiores e até 45 MB de Cache L3</td>
             </tr>
             <tr>
               <td>Arquitetura &amp; Soquete</td>
               <td>Intel 7 (LGA 4677), Quad-Channel nativo, TDP de 165W</td>
-              <td>Suporte total a instruções avançadas de IA, AVX-512 e criptografia</td>
+              <td class="td-max">Suporte total a instruções avançadas de IA, AVX-512 e criptografia</td>
             </tr>
           </tbody>
         </table>
@@ -261,24 +285,24 @@
             <tr>
               <th>Atributo</th>
               <th>Configuração Atual</th>
-              <th>Limite Máximo da Plataforma</th>
+              <th class="th-max">Limite Máximo da Plataforma</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Capacidade Instalada</td>
               <td>64.0 GB (63.3 GB utilizáveis) de RAM DDR5</td>
-              <td>Até 2 TB (2048 GB) de memória ECC DDR5</td>
+              <td class="td-max">Até 2 TB (2048 GB) de memória ECC DDR5</td>
             </tr>
             <tr>
               <td>Canais &amp; Slots</td>
               <td>Quad-channel ativo em slots dedicados da placa-mãe W790</td>
-              <td>8 Slots DIMM totais de alta velocidade (4800 MT/s)</td>
+              <td class="td-max">8 Slots DIMM totais de alta velocidade (4800 MT/s)</td>
             </tr>
             <tr>
               <td>Correção de Erros</td>
               <td>Alta estabilidade com suporte corporativo integrado</td>
-              <td>Memória ECC (Error-Correcting Code) contra corrupção de dados</td>
+              <td class="td-max">Memória ECC (Error-Correcting Code) contra corrupção de dados</td>
             </tr>
           </tbody>
         </table>
@@ -297,19 +321,19 @@
             <tr>
               <th>Atributo</th>
               <th>Configuração Atual</th>
-              <th>Limite Máximo da Plataforma</th>
+              <th class="th-max">Limite Máximo da Plataforma</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Placa de Vídeo</td>
               <td>NVIDIA T1000 (8 GB GDDR6)</td>
-              <td>Até NVIDIA RTX 6000 Ada Generation (48 GB GDDR6) ou Dual GPU</td>
+              <td class="td-max">Até NVIDIA RTX 6000 Ada Generation (48 GB GDDR6) ou Dual GPU</td>
             </tr>
             <tr>
               <td>Foco de Aplicação</td>
               <td>CAD profissional, múltiplos monitores, visualização técnica</td>
-              <td>Renderização 3D pesada, IA generativa, Deep Learning e simulações complexas</td>
+              <td class="td-max">Renderização 3D pesada, IA generativa, Deep Learning e simulações complexas</td>
             </tr>
           </tbody>
         </table>
@@ -325,29 +349,29 @@
             <tr>
               <th>Atributo</th>
               <th>Configuração Atual</th>
-              <th>Limite Máximo da Plataforma</th>
+              <th class="th-max">Limite Máximo da Plataforma</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Armazenamento Primário</td>
               <td>2x SSDs NVMe SK Hynix PC801 de 2 TB cada (Drive C: e E:)</td>
-              <td>Múltiplos slots M.2 NVMe Gen4 com suporte a RAID via controladora VROC</td>
+              <td class="td-max">Múltiplos slots M.2 NVMe Gen4 com suporte a RAID via controladora VROC</td>
             </tr>
             <tr>
               <td>Armazenamento Secundário</td>
               <td>HDD Seagate Enterprise de 4 TB (Drive D:)</td>
-              <td>Bays frontais FlexBay para troca rápida e HDDs mecânicos de alta capacidade</td>
+              <td class="td-max">Bays frontais FlexBay para troca rápida e HDDs mecânicos de alta capacidade</td>
             </tr>
             <tr>
               <td>Rede e Comunicação</td>
               <td>Marvell AQtion 10Gbit + Intel I219-LM Gigabit Ethernet</td>
-              <td>Conectividade de rede tri-band e fibra corporativa de altíssimo throughput</td>
+              <td class="td-max">Conectividade de rede tri-band e fibra corporativa de altíssimo throughput</td>
             </tr>
             <tr>
               <td>Sistema Operacional</td>
               <td>Windows 11 Pro for Workstations (Build 22631)</td>
-              <td>Suporte nativo a partições gigantescas, ReFS e máxima resiliência de dados</td>
+              <td class="td-max">Suporte nativo a partições gigantescas, ReFS e máxima resiliência de dados</td>
             </tr>
           </tbody>
         </table>
@@ -370,9 +394,8 @@
     </section>
 
     <footer>
-      Tecnologia da Informação • UNIALCO / ALCOOLVALE • 14/10/2026
+      Tecnologia da Informação • UNIALCO / ALCOOLVALE • 01/12/2026
     </footer>
   </div>
 </body>
 </html>
-```[cite: 1]
