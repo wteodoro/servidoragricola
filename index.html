@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoria Técnica — Dell Precision 5860 Tower | Controle Agrícola</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f17;
+      --bg-card: #111827;
+      --bg-card-alt: #161f30;
+      --border-color: #1f2937;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho do Ativo */
+    .asset-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .asset-title h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .asset-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+    }
+
+    .asset-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-status {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* Cards e Tabelas */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-card-alt);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 22%;
+    }
+
+    td:nth-child(2) {
+      color: var(--text-primary);
+      width: 39%;
+    }
+
+    td:nth-child(3) {
+      color: #cbd5e1;
+      width: 39%;
+    }
+
+    /* Notas e Análise Crítica */
+    .expert-note {
+      margin-top: 1rem;
+      background-color: var(--bg-card-alt);
+      border-left: 3px solid var(--accent-blue);
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .expert-note strong {
+      color: #93c5fd;
+    }
+
+    .analysis-card {
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .analysis-item {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .analysis-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .analysis-item h3 {
+      font-size: 0.95rem;
+      color: #fcd34d;
+      margin-bottom: 0.35rem;
+    }
+
+    .analysis-item.ok h3 {
+      color: #6ee7b7;
+    }
+
+    .analysis-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho de Identificação -->
+    <header class="asset-header">
+      <div class="asset-title">
+        <h1>WORKSTATION — DELL PRECISION 5860 TOWER</h1>
+        <p class="asset-subtitle">UNIALCO &gt; ALCOOLVALE | Setor: Controle Agrícola | Arquitetura: Intel Xeon "Sapphire Rapids"</p>
+      </div>
+      <div class="asset-badges">
+        <span class="badge">Plataforma: W790 (LGA 4677)</span>
+        <span class="badge badge-status">Auditoria: 14/10/2026</span>
+      </div>
+    </header>
+
+    <!-- 1. Processamento Central (CPU) -->
+    <section class="card">
+      <h2>Processamento Central (CPU)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Atributo</th>
+              <th>Configuração Atual</th>
+              <th>Limite Máximo da Plataforma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Modelo do Chip</td>
+              <td>Intel Xeon w3-2435 (8 Cores / 16 Threads)</td>
+              <td>Intel Xeon w7-2495X / w7-2595X (Até 24 Núcleos / 48 Threads)</td>
+            </tr>
+            <tr>
+              <td>Frequência / Cache</td>
+              <td>Base 3.10 GHz (Turbo até 4.5 GHz) / Cache L3 de 22.5 MB</td>
+              <td>Frequências de clock superiores e até 45 MB de Cache L3</td>
+            </tr>
+            <tr>
+              <td>Arquitetura &amp; Soquete</td>
+              <td>Intel 7 (LGA 4677), Quad-Channel nativo, TDP de 165W</td>
+              <td>Suporte total a instruções avançadas de IA, AVX-512 e criptografia</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Subsistema de Memória RAM -->
+    <section class="card">
+      <h2>Subsistema de Memória RAM</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Atributo</th>
+              <th>Configuração Atual</th>
+              <th>Limite Máximo da Plataforma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Capacidade Instalada</td>
+              <td>64.0 GB (63.3 GB utilizáveis) de RAM DDR5</td>
+              <td>Até 2 TB (2048 GB) de memória ECC DDR5</td>
+            </tr>
+            <tr>
+              <td>Canais &amp; Slots</td>
+              <td>Quad-channel ativo em slots dedicados da placa-mãe W790</td>
+              <td>8 Slots DIMM totais de alta velocidade (4800 MT/s)</td>
+            </tr>
+            <tr>
+              <td>Correção de Erros</td>
+              <td>Alta estabilidade com suporte corporativo integrado</td>
+              <td>Memória ECC (Error-Correcting Code) contra corrupção de dados</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="expert-note">
+        <strong>Nota do Especialista sobre CPU e RAM:</strong> O processador Xeon w3-2435 é excelente para cargas de trabalho estáveis de escritório avançado e engenharia padrão. Caso suas demandas por simulação multiplataforma aumentem, a placa-mãe permite upgrade para processadores de até 24 núcleos e expansão massiva de memória.
+      </div>
+    </section>
+
+    <!-- 3. Subsistema Gráfico e Vídeo (GPU) -->
+    <section class="card">
+      <h2>Subsistema Gráfico e Vídeo (GPU)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Atributo</th>
+              <th>Configuração Atual</th>
+              <th>Limite Máximo da Plataforma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Placa de Vídeo</td>
+              <td>NVIDIA T1000 (8 GB GDDR6)</td>
+              <td>Até NVIDIA RTX 6000 Ada Generation (48 GB GDDR6) ou Dual GPU</td>
+            </tr>
+            <tr>
+              <td>Foco de Aplicação</td>
+              <td>CAD profissional, múltiplos monitores, visualização técnica</td>
+              <td>Renderização 3D pesada, IA generativa, Deep Learning e simulações complexas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Armazenamento, Conectividade e Sistema -->
+    <section class="card">
+      <h2>Armazenamento, Conectividade e Sistema</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Atributo</th>
+              <th>Configuração Atual</th>
+              <th>Limite Máximo da Plataforma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Armazenamento Primário</td>
+              <td>2x SSDs NVMe SK Hynix PC801 de 2 TB cada (Drive C: e E:)</td>
+              <td>Múltiplos slots M.2 NVMe Gen4 com suporte a RAID via controladora VROC</td>
+            </tr>
+            <tr>
+              <td>Armazenamento Secundário</td>
+              <td>HDD Seagate Enterprise de 4 TB (Drive D:)</td>
+              <td>Bays frontais FlexBay para troca rápida e HDDs mecânicos de alta capacidade</td>
+            </tr>
+            <tr>
+              <td>Rede e Comunicação</td>
+              <td>Marvell AQtion 10Gbit + Intel I219-LM Gigabit Ethernet</td>
+              <td>Conectividade de rede tri-band e fibra corporativa de altíssimo throughput</td>
+            </tr>
+            <tr>
+              <td>Sistema Operacional</td>
+              <td>Windows 11 Pro for Workstations (Build 22631)</td>
+              <td>Suporte nativo a partições gigantescas, ReFS e máxima resiliência de dados</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Resumo da Análise de Upgrade e Conclusão -->
+    <section class="card analysis-card">
+      <h2>⚠️ Análise Crítica, Gargalos e Conclusão</h2>
+
+      <div class="analysis-item ok">
+        <h3>Resumo da Análise de Upgrade</h3>
+        <p>A máquina possui uma base excelente com 64 GB de RAM, quase 8 TB de armazenamento total combinando NVMe e SATA, e rede ultrarrápida de 10 GbE. O gargalo relativo para tarefas gráficas extremas reside na placa NVIDIA T1000, que pode ser substituída por uma GPU de nível superior (como a linha RTX) caso o foco mude para renderização pesada ou IA.</p>
+      </div>
+
+      <div class="analysis-item ok">
+        <h3>Conclusão Final</h3>
+        <p>A Dell Precision 5860 Tower é uma plataforma modular de altíssimo nível. Ela entrega confiabilidade corporativa inabalável com margem imensa para expansão futura sem a necessidade de trocar o chassi ou a fonte de alimentação.</p>
+      </div>
+    </section>
+
+    <footer>
+      Tecnologia da Informação • UNIALCO / ALCOOLVALE • 14/10/2026
+    </footer>
+  </div>
+</body>
+</html>
+```[cite: 1]
